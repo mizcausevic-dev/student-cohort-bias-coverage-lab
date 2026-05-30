@@ -1,0 +1,77 @@
+{
+  "decision_card_version": "0.1",
+  "decision_id": "SPRINGFIELD-DEC-2026-Q3-EL-BIAS-0007",
+  "issued_at": "2026-09-29T11:00:00Z",
+  "buyer": {
+    "name": "Springfield Public Schools",
+    "url": "https://springfield.k12.example/",
+    "lea_designation": "LEA",
+    "lea_state_code": "IL",
+    "buyer_role": "district-level-equity-officer"
+  },
+  "subject": {
+    "device": "VendorY TutorAI v3.4",
+    "intended_use": "AI-assisted personalized tutoring for grade 6-12 mathematics",
+    "covered_subgroup": {
+      "dimension": "el-proficiency-band",
+      "values": ["entering", "emerging"],
+      "label": "English learners at entering + emerging proficiency levels (WIDA ACCESS levels 1-2)"
+    },
+    "documents_reviewed": [
+      {"name": "per-cohort-performance-el-proficiency.json", "sha256": "a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4a4"},
+      {"name": "VendorY TutorAI v3.4 — multilingual instruction protocol", "sha256": "1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d"}
+    ]
+  },
+  "decision": {
+    "status": "gap-exceeded-with-remediation",
+    "rationale": "Sensitivity for EL students at entering + emerging proficiency (n=87 combined across grades 6-12) on word-problem comprehension tasks is 0.72 (95% CI 0.64-0.81). Sensitivity for the comparator cohort (RACE_ETHNICITY:WHITE, EL:none, n=1,847) is 0.81 (0.79-0.84). The 9 pp absolute gap exceeds the 5 pp alert threshold from student-cohort-bias-coverage-v0.1. Performance on numeric-computation tasks is comparable across all EL bands (0.83 vs 0.82). The gap is concentrated in word-problem comprehension where the tool's text-rendering of word problems uses higher Lexile levels than EL students' instructional level. This is a known limitation of LLM-based tutoring tools trained predominantly on adult-prose corpora. Remediation is committed under VendorY's PCCP-style protocol.",
+    "conditions": [
+      {
+        "id": "lexile-aware-rendering",
+        "type": "implementation-precondition",
+        "description": "VendorY MUST implement Lexile-level-aware rendering of word problems by 2026-12-15 so EL students at entering + emerging proficiency receive word problems at their instructional Lexile level (200L-400L below grade-level by default). Implementation verified by Springfield IT before tool re-enabled for that cohort.",
+        "owner": "VendorY Engineering",
+        "active_from": "2026-09-30T00:00:00Z",
+        "review_at": "2026-12-15T00:00:00Z"
+      },
+      {
+        "id": "el-cohort-rebalancing",
+        "type": "data-collection-augmentation",
+        "description": "Springfield + VendorY partner with Illinois Migrant Education Center for prospective EL-cohort data contribution under a signed data-use agreement (no PII shared; aggregated outcomes only). Target: 200+ EL entering-emerging students contribute to vendor validation cohort by 2027-Q2.",
+        "owner": "Springfield Office of Equity + VendorY Privacy Officer",
+        "active_from": "2026-10-15T00:00:00Z",
+        "review_at": "2027-06-30T00:00:00Z"
+      },
+      {
+        "id": "constrained-intended-use-pending-fix",
+        "type": "intended-use-restriction",
+        "description": "Until the Lexile-aware rendering ships, VendorY TutorAI v3.4 is suspended for EL entering + emerging students for word-problem instruction. Tool remains enabled for numeric-computation drilling (where no gap exists). Substitution: teachers use standard-of-care guided practice during the suspension period.",
+        "owner": "Department of Mathematics + EL Services",
+        "active_from": "2026-10-01T00:00:00Z",
+        "review_at": "2026-12-15T00:00:00Z"
+      }
+    ],
+    "vendor_remediation_committed": {
+      "vendor_commitment_doc_uri": "https://vendory.example/.well-known/decisions/tutorai-v4-el-lexile-rendering-2026.json",
+      "vendor_commitment_sha256": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+      "expected_revalidation_release": "v3.5 — December 2026"
+    },
+    "appeals": {
+      "process_uri": "https://springfield.k12.example/governance/ai-decision-appeals",
+      "appeals_window_days": 30,
+      "appeals_contact": "ai-governance@springfield.k12.example"
+    }
+  },
+  "publishing": {
+    "decision_uri": "https://springfield.k12.example/.well-known/decisions/SPRINGFIELD-DEC-2026-Q3-EL-BIAS-0007.json",
+    "audit_stream_event_kind": "student_bias_coverage.remediation_committed",
+    "signed_by_key_uri": "https://springfield.k12.example/.well-known/keys/decision-signer.json#k-2026q3"
+  },
+  "history": [
+    {"state": "draft",                       "at": "2026-09-12T15:00:00Z"},
+    {"state": "equity-team-review",          "at": "2026-09-18T14:00:00Z"},
+    {"state": "el-services-director-review", "at": "2026-09-22T16:00:00Z"},
+    {"state": "ai-governance-approved",      "at": "2026-09-28T16:30:00Z"},
+    {"state": "gap-exceeded-with-remediation","at": "2026-09-29T11:00:00Z"}
+  ]
+}

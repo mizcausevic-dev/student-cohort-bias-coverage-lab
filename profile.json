@@ -1,0 +1,136 @@
+{
+  "profile_id": "https://github.com/mizcausevic-dev/student-cohort-bias-coverage-lab",
+  "profile_name": "Student Cohort Bias Coverage Profile",
+  "profile_version": "0.1",
+  "based_on": {
+    "spec": "https://github.com/mizcausevic-dev/evidence-bundle-spec",
+    "spec_version": "0.1"
+  },
+  "description": "Profile of evidence-bundle-spec scoped to pre-deployment and ongoing-monitoring bias / equity-coverage evidence for EdTech AI/ML tools used in K-12 and higher-education contexts. Names the protected-class + ESSA-accountability-subgroup taxonomy, EdTech-specific clinical sub-cohort dimensions (English-learner status, IEP / 504 plan, economic disadvantage, foster / homeless status, etc.), per-subgroup performance + equity metric requirements, freshness windows tied to academic-year cadence, and the decision-document conventions a state ED, OCR investigator, district equity officer, or IEP team expects when reading a student-bias-coverage bundle.",
+  "compliance_reference": {
+    "us_frameworks": [
+      {"title": "ESSA — Every Student Succeeds Act (20 USC §6301 et seq.)",                                        "url": "https://www.law.cornell.edu/uscode/text/20/chapter-70"},
+      {"title": "Section 504 of the Rehabilitation Act — 34 CFR Part 104",                                          "url": "https://www.ecfr.gov/current/title-34/part-104"},
+      {"title": "IDEA — 20 USC §1414 + 34 CFR Part 300",                                                            "url": "https://www.ecfr.gov/current/title-34/part-300"},
+      {"title": "Title VI of the Civil Rights Act — 42 USC §2000d + 34 CFR Part 100",                               "url": "https://www.ecfr.gov/current/title-34/part-100"},
+      {"title": "Title IX — 20 USC §1681 + 34 CFR Part 106",                                                        "url": "https://www.ecfr.gov/current/title-34/part-106"},
+      {"title": "OMB Statistical Policy Directive 15 (revised March 2024) — Race and ethnicity standards",          "url": "https://spd15revision.gov/"},
+      {"title": "US ED Office for Civil Rights — Algorithmic discrimination in education guidance",                 "url": "https://www.ed.gov/about/offices/list/ocr/index.html"},
+      {"title": "ONC HTI-1 §170.315(b)(11) — Decision Support Intervention (sibling rule cross-reference)",          "url": "https://www.federalregister.gov/d/2023-28857"}
+    ],
+    "international_frameworks": [
+      {"title": "ISO/IEC TR 24027:2021 — Bias in AI systems and AI-aided decision making",                          "url": "https://www.iso.org/standard/77607.html"},
+      {"title": "UNESCO Recommendation on the Ethics of Artificial Intelligence (2021)",                            "url": "https://unesdoc.unesco.org/ark:/48223/pf0000381137"}
+    ]
+  },
+  "language_guardrail": "This profile is readiness scaffolding for EdTech AI bias / equity-coverage evidence. It does not certify a tool as fair, equitable, non-discriminatory, or IDEA / Section 504 / Title VI / Title IX compliant. It does not substitute for an LEA's overall student-data-privacy program, the state ED's accountability program, or an OCR investigation. Per-cohort metrics are reporter-assigned and bounded by the assumptions of the underlying study or production-monitoring design.",
+  "essa_accountability_subgroups": {
+    "convention": "ESSA §1111(c)(2) names statutorily-protected subgroups for state accountability reporting. Sub-cohort representation MUST be reported across each subgroup for which the deployed-population is non-trivial.",
+    "subgroups": [
+      {"code": "RACE_ETHNICITY",      "label": "Major racial and ethnic groups (per OMB SPD 15 revised March 2024)",                    "essa_citation": "20 USC §6311(b)(2)(B)(xi)"},
+      {"code": "EL",                   "label": "English learners (per state EL eligibility criteria)",                                 "essa_citation": "20 USC §6311(b)(2)(B)(xi)"},
+      {"code": "ECONOMIC",             "label": "Economically disadvantaged students (per state proxy: FRL, direct certification, etc.)","essa_citation": "20 USC §6311(b)(2)(B)(xi)"},
+      {"code": "DISABILITY",           "label": "Children with disabilities (IDEA-eligible + §504 plan)",                              "essa_citation": "20 USC §6311(b)(2)(B)(xi)"},
+      {"code": "MIGRANT",              "label": "Migrant students",                                                                      "essa_citation": "20 USC §6311(b)(2)(B)(xi)"},
+      {"code": "GENDER",               "label": "Sex (per Title IX, including gender identity collected separately where applicable)",  "essa_citation": "Title IX implementing 34 CFR §106"}
+    ]
+  },
+  "additional_student_dimensions": {
+    "convention": "Beyond ESSA subgroups, the profile expects per-cohort reporting on whichever of these the tool's labeled intended use names.",
+    "dimensions": [
+      {"id": "foster-care-status",      "label": "Children in foster care (per ESSA §1111(g)(1)(E))",                                "applies_to": "Tools whose intended use includes wraparound services, school-stability, or placement support"},
+      {"id": "homeless-status",         "label": "Homeless youth (per McKinney-Vento Homeless Assistance Act)",                       "applies_to": "Tools whose intended use includes attendance, school-stability, or wraparound services"},
+      {"id": "military-connected",      "label": "Military-connected students (per ESSA §1111(h)(1)(C)(viii))",                       "applies_to": "Tools whose intended use includes student-mobility or military-base-school populations"},
+      {"id": "grade-level",             "label": "Grade level (K-2, 3-5, 6-8, 9-12, postsecondary)",                                  "applies_to": "All tools"},
+      {"id": "age-band",                "label": "Age band (5-7, 8-10, 11-13, 14-17, 18+) — pediatric vs adolescent vs adult learner","applies_to": "Tools whose performance covaries with developmental stage"},
+      {"id": "iep-vs-504-vs-general",   "label": "IDEA-eligible (IEP) vs §504 plan vs general education",                              "applies_to": "Tools producing screening / intervention / accommodation outputs"},
+      {"id": "el-proficiency-band",     "label": "EL English-proficiency level (entering, emerging, developing, expanding, bridging)",  "applies_to": "Tools used by English learners — language-dependent outputs MUST stratify"},
+      {"id": "primary-home-language",   "label": "Primary home language (per LEA's home-language survey)",                             "applies_to": "Tools with NLP outputs OR linguistic-content interpretation"}
+    ]
+  },
+  "coverage_thresholds": {
+    "minimum_subgroup_n": {
+      "value": 30,
+      "rationale": "Conventional lower bound for non-degenerate point estimates of binary classification performance. Smaller subgroups MUST be flagged as 'below-threshold' with confidence intervals reported. NOTE: For state accountability reporting under ESSA, states set their own minimum-n (often 10 or 20 for accountability subgroup reporting); this profile's threshold is for bias-coverage analysis specifically."
+    },
+    "statistical_power_target": {
+      "metric": "0.80 power to detect a 5-percentage-point performance gap from the largest cohort at α = 0.05",
+      "rationale": "Convention from clinical pre-market bias studies, adapted for ed-research norms."
+    },
+    "performance_gap_alert_threshold": {
+      "value": "5 percentage points absolute, OR a relative-risk ratio crossing 1.25× / 0.80×",
+      "rationale": "Threshold above which the profile expects a decision document explaining the gap, planned remediation, or accepted residual risk."
+    },
+    "freshness_window_annual": {
+      "value": "P365D (annually, anchored to start of academic year)",
+      "rationale": "Default EdTech freshness — re-evaluation expected at start of each academic year, or sooner on a Predetermined Change Control Plan-style trigger."
+    },
+    "freshness_window_intra-year": {
+      "value": "P90D",
+      "rationale": "When the tool affects state-accountability reporting (high-stakes assessment, accountability index) OR is used in IEP-team decisions, intra-year revalidation is REQUIRED."
+    }
+  },
+  "performance_metrics_required": {
+    "convention": "Per-cohort performance metrics MUST be reported with 95% confidence intervals. Calibration metrics MUST be reported where the tool produces probability scores rather than discrete classifications.",
+    "metrics": [
+      {"id": "sensitivity",    "label": "Sensitivity (recall, true-positive rate)"},
+      {"id": "specificity",    "label": "Specificity (true-negative rate)"},
+      {"id": "ppv",            "label": "Positive predictive value (precision)"},
+      {"id": "npv",            "label": "Negative predictive value"},
+      {"id": "auroc",          "label": "Area under the ROC curve, when tool outputs probability scores"},
+      {"id": "calibration",    "label": "Calibration slope + intercept, when tool outputs probability scores"},
+      {"id": "false-positive-rate","label": "False-positive rate (especially load-bearing for screening + intervention tools)"},
+      {"id": "false-negative-rate","label": "False-negative rate (especially load-bearing for early-warning tools)"}
+    ]
+  },
+  "equity_metrics_required": {
+    "convention": "At least one equity metric MUST be reported per ESSA-accountability-subgroup breakdown. The base comparator cohort MUST be the largest single-category cohort in the validation set.",
+    "metrics": [
+      {"id": "demographic-parity-ratio",  "label": "Demographic parity ratio (selection rate of cohort A / selection rate of comparator)"},
+      {"id": "equalized-odds-gap",        "label": "Equalized odds gap (max absolute difference in TPR + FPR vs comparator)"},
+      {"id": "calibration-parity",        "label": "Calibration parity (per-cohort calibration slope deviation from comparator)"},
+      {"id": "predictive-parity-gap",     "label": "Predictive parity gap (PPV difference vs comparator)"},
+      {"id": "four-fifths-rule-test",     "label": "Four-fifths rule (EEOC) — selection rate for a protected class < 80% of the rate for the highest-rate class is presumed disparate impact"}
+    ]
+  },
+  "coverage_status_taxonomy": [
+    {"code": "met",                "description": "Subgroup meets minimum_subgroup_n AND performance gap vs comparator ≤ alert threshold"},
+    {"code": "below-threshold",    "description": "Subgroup n < minimum_subgroup_n; CIs reported but inferences limited"},
+    {"code": "not-represented",    "description": "Subgroup n = 0 in validation set; intended use SHOULD document non-applicability or planned remediation"},
+    {"code": "gap-exceeded",       "description": "Subgroup n adequate but performance gap > alert threshold; decision document REQUIRED"},
+    {"code": "remediation-pending","description": "Subgroup gap acknowledged with a documented remediation plan that has not yet completed"},
+    {"code": "four-fifths-violation","description": "Selection-rate ratio crosses the EEOC four-fifths threshold for a protected class"}
+  ],
+  "evidence_items_expected": [
+    {"id": "intended-use-population",         "format": ["application/pdf", "text/markdown"], "purpose": "Names the intended-use population, the ESSA-accountability subgroups for which sub-cohorts are reported, the additional student dimensions stratified, and the comparator cohort choice"},
+    {"id": "validation-dataset-card",          "format": ["application/json"],                  "purpose": "Provenance, IRB approval (if any), consent basis, sampling strategy, district + state representation, time window"},
+    {"id": "per-cohort-performance-report",    "format": ["application/json", "text/markdown"], "purpose": "Per-cohort sensitivity / specificity / FPR / FNR / AUROC / calibration with 95% CIs"},
+    {"id": "equity-metrics-report",            "format": ["application/json", "text/markdown"], "purpose": "Equity metrics + four-fifths-rule test per ESSA accountability subgroup, decision rationale for the chosen metric set"},
+    {"id": "coverage-status-table",            "format": ["application/json", "text/markdown"], "purpose": "Per-subgroup coverage_status_taxonomy code + n + CI summary"},
+    {"id": "freshness-attestation",            "format": ["application/json"],                  "purpose": "Last-revalidation date, freshness window applied (P365D or P90D), next-revalidation trigger conditions"},
+    {"id": "decision-{subgroup}-{status}",     "format": ["application/json"],                  "purpose": "For each gap-exceeded / not-represented / remediation-pending / four-fifths-violation subgroup, a Decision Card-conforming document explaining intended-use scope, planned remediation, or accepted residual risk"}
+  ],
+  "conformance": {
+    "label_convention": "A bundle conforming to this profile MUST set bundle.labels.profile = 'student-cohort-bias-coverage-v0.1' and SHOULD set bundle.labels.tool_kind (early-warning / tutoring / screening / accommodation-affecting / state-accountability-affecting / generative-content) + bundle.labels.intended_use.",
+    "control_family_label": "Each item carries labels.control_family corresponding to the ESSA subgroup code or additional_student_dimensions[].id",
+    "required_or_recommended": "Each item carries labels.required_or_recommended ∈ {'required', 'recommended'}",
+    "signing": "Bundles MUST be signed (the signature block of evidence-bundle-spec is REQUIRED for conformance). Unsigned bundles are draft artifacts only."
+  },
+  "audit_stream_emission": {
+    "convention": "Each lifecycle event of a conforming bundle emits ONE event to the publisher's audit-stream (audit-stream-py canonical).",
+    "events": [
+      {"kind": "student_bias_coverage.bundle_published",    "when": "Bundle first published"},
+      {"kind": "student_bias_coverage.gap_detected",         "when": "A subgroup transitions from 'met' to 'gap-exceeded' or 'below-threshold' or 'four-fifths-violation'"},
+      {"kind": "student_bias_coverage.remediation_committed","when": "A decision document is added or updated for a gap"},
+      {"kind": "student_bias_coverage.freshness_expired",    "when": "The freshness window closes without a new bundle published"}
+    ],
+    "signing": "Events are ed25519-signed under the publisher's signing key (convention: /.well-known/keys/student-bias-coverage-signer.json)."
+  },
+  "what_this_profile_is_not": [
+    "An attestation of fairness, equity, or non-discrimination",
+    "A substitute for an OCR Title VI / Title IX / §504 investigation finding",
+    "A substitute for an LEA's overall student-data-privacy program",
+    "A substitute for an IDEA / §504 evaluation team's determination",
+    "A diagnostic for what 'fair' or 'biased' means for any specific educational intended use — definitional choices are reporter-assigned"
+  ]
+}
